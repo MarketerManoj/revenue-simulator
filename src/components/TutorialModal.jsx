@@ -174,11 +174,37 @@ export default function TutorialModal({ open, onClose, onApplyPreset }) {
               <Video className="h-4 w-4 text-blue-600" />
               <span>
                 {lang === 'hi'
-                  ? 'Animated Hindi Video Walkthrough (Play Karein)'
-                  : 'Animated Video Walkthrough (Click Play)'}
+                  ? 'Complete 10-Chapter Video Tutorial (Beginners & Assignment Guide)'
+                  : 'Complete 10-Chapter Video Tutorial (Beginners & Assignment Guide)'}
               </span>
             </div>
             <VideoWalkthroughPlayer lang={lang} />
+          </div>
+
+          {/* Beginner Assignment Checklist */}
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-2">
+            <div className="text-xs font-bold text-amber-900">
+              {lang === 'hi'
+                ? 'Assignment Banane ke Liye Step-by-Step Checklist:'
+                : 'Step-by-Step Assignment Checklist:'}
+            </div>
+            <ol className="list-decimal pl-4 space-y-1 text-xs text-amber-950">
+              <li>
+                <strong>Client &amp; Currency:</strong> Koi ek business chunein (e.g., Coaching, Real Estate, Dental Clinic), Currency aur Client Name fill karein.
+              </li>
+              <li>
+                <strong>Budget &amp; Media Mix:</strong> Monthly Ad Spend daalein aur <strong>Platform Media Mix</strong> ON karke Google/Meta/YouTube me budget divide karein.
+              </li>
+              <li>
+                <strong>Leads &amp; Funnel:</strong> Form, Call, WhatsApp CVR aur Sales Funnel + Avg Selling Price set karein.
+              </li>
+              <li>
+                <strong>LTV &amp; Breakeven:</strong> LTV Modeling ON karke dekhein <strong>LTV:CAC ≥ 3.0x</strong> aur Breakeven status <strong>Safe</strong> hai ya nahi.
+              </li>
+              <li>
+                <strong>Export Report:</strong> Neeche <strong>PDF / Excel</strong> download karein aur <strong>Share Link</strong> copy karke assignment me attach karein.
+              </li>
+            </ol>
           </div>
 
           {/* Quick Presets */}
