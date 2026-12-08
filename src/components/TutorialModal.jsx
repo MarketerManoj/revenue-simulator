@@ -1,5 +1,6 @@
 import { BookOpen, CheckCircle2, Languages, Play, Sparkles, Video, X } from 'lucide-react'
 import { useState } from 'react'
+import VideoWalkthroughPlayer from './VideoWalkthroughPlayer'
 
 const PRESETS = [
   {
@@ -102,29 +103,8 @@ const STEPS_HI = [
   },
 ]
 
-function toEmbedUrl(url) {
-  if (!url) return ''
-  try {
-    const u = new URL(url.trim())
-    if (u.hostname.includes('youtube.com') && u.searchParams.get('v')) {
-      return `https://www.youtube.com/embed/${u.searchParams.get('v')}`
-    }
-    if (u.hostname === 'youtu.be') {
-      return `https://www.youtube.com/embed/${u.pathname.slice(1)}`
-    }
-    if (u.hostname.includes('loom.com') && u.pathname.includes('/share/')) {
-      return `https://www.loom.com/embed/${u.pathname.split('/share/')[1]}`
-    }
-    return url.trim()
-  } catch {
-    return ''
-  }
-}
-
 export default function TutorialModal({ open, onClose, onApplyPreset }) {
   const [lang, setLang] = useState('hi')
-  const [videoUrl, setVideoUrl] = useState('')
-  const embedSrc = toEmbedUrl(videoUrl)
 
   if (!open) return null
 
@@ -188,44 +168,17 @@ export default function TutorialModal({ open, onClose, onApplyPreset }) {
         </div>
 
         <div className="p-6 space-y-6 text-sm text-slate-700">
-          {/* Hindi Video Tutorial Embed Section */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-semibold text-slate-900 text-xs">
-                <Video className="h-4 w-4 text-blue-600" />
-                <span>
-                  {lang === 'hi'
-                    ? 'Hindi Video Tutorial (YouTube / Loom Embed)'
-                    : 'Video Tutorial Embed (YouTube / Loom)'}
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="url"
-                placeholder="Paste YouTube or Loom Hindi video URL here (e.g., https://youtu.be/...)"
-                value={videoUrl}
-                onChange={(e) => setVideoUrl(e.target.value)}
-                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
-              />
-            </div>
-            {embedSrc ? (
-              <div className="aspect-video w-full overflow-hidden rounded-lg border border-slate-200 bg-black">
-                <iframe
-                  src={embedSrc}
-                  title="Revenue Simulator Hindi Tutorial"
-                  className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            ) : (
-              <p className="text-[11px] text-slate-500">
+          {/* Built-in Animated Video Walkthrough */}
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 font-semibold text-slate-900 text-xs">
+              <Video className="h-4 w-4 text-blue-600" />
+              <span>
                 {lang === 'hi'
-                  ? 'Aap apni Loom ya YouTube Hindi walkthrough video ka link yahan paste karke seedha app ke andar play kar sakte hain.'
-                  : 'Paste any YouTube or Loom walkthrough link above to preview it directly inside this modal.'}
-              </p>
-            )}
+                  ? 'Animated Hindi Video Walkthrough (Play Karein)'
+                  : 'Animated Video Walkthrough (Click Play)'}
+              </span>
+            </div>
+            <VideoWalkthroughPlayer lang={lang} />
           </div>
 
           {/* Quick Presets */}
